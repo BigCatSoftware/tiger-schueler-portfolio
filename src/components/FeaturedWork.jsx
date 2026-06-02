@@ -164,7 +164,7 @@ function ProjectRow({ project }) {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY, transformPerspective: 800 }}
-        className="aspect-square rounded-xl border border-border bg-surface p-6 transition-colors group-hover:border-accent"
+        className="aspect-square w-32 max-w-full rounded-xl border border-border bg-surface p-5 transition-colors group-hover:border-accent sm:w-40 md:w-auto md:p-6"
       >
         <Thumbnail />
       </motion.div>

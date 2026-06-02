@@ -44,7 +44,7 @@ export default function About() {
             </motion.p>
 
             <motion.p variants={itemVariants}>
-              Off the clock, I&apos;m a husband and father of two. I&apos;m a Christian; I read scripture, theology, and the church fathers, and keep a steady stack of programming and software books going on the side. When there&apos;s time left, I&apos;m either picking up MonoGame to build a hobby game in C# or replaying old Nintendo games on the Switch.
+              Off the clock, I&apos;m a husband and father of two. I&apos;m a Christian; I read scripture, theology, and the church fathers, and keep a steady stack of programming and software books going on the side. When there&apos;s time left, or I&apos;m holding my newborn, I&apos;m either trying to beat a round of Balatro or cracking open a new book, an old hobby I&apos;ve been picking back up. I&apos;m also starting a Zibaldone to collect cool book quotes, stray thoughts, and things I&apos;ve learned. Who knows where that will lead.
             </motion.p>
           </div>
         </motion.div>

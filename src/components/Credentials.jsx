@@ -71,15 +71,17 @@ async function renderPdfPage(pdf, pageNum, canvas) {
   if (!canvas || pageNum > pdf.numPages) return
   const page = await pdf.getPage(pageNum)
   const dpr = window.devicePixelRatio || 1
-  const cssWidth = canvas.parentElement?.clientWidth ?? 400
+  // Render the backing store at the container width times DPR for crispness.
+  // Display size is left to CSS (w-full h-full on the canvas) so the preview
+  // scales responsively; we never write canvas.style width/height in px, which
+  // would otherwise pin the canvas to its initial-render size.
+  const cssWidth = canvas.parentElement?.clientWidth || 400
   const unscaled = page.getViewport({ scale: 1 })
   const scale = (cssWidth / unscaled.width) * dpr
   const viewport = page.getViewport({ scale })
 
   canvas.width = viewport.width
   canvas.height = viewport.height
-  canvas.style.width = `${viewport.width / dpr}px`
-  canvas.style.height = `${viewport.height / dpr}px`
 
   const ctx = canvas.getContext('2d')
   await page.render({ canvasContext: ctx, viewport, canvas }).promise
