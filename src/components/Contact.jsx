@@ -47,14 +47,15 @@ export default function Contact() {
         >
           <motion.h2
             variants={itemVariants}
-            className="font-display font-semibold leading-[1.15] tracking-[-0.01em] text-[clamp(2.5rem,4vw,3.75rem)]"
+            className="font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.5rem,4vw,3.75rem)]"
           >
+            <span className="text-accent" aria-hidden="true">$ </span>
             Get In Touch
           </motion.h2>
 
           <motion.p
             variants={itemVariants}
-            className="mt-4 text-lg leading-[1.7] text-text-muted"
+            className="mt-4 font-sans text-lg leading-[1.7] text-text-muted"
           >
             For collaborations, hiring conversations, or just to say hello.
           </motion.p>
@@ -71,7 +72,7 @@ export default function Contact() {
                   href={href}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className="group inline-flex items-center justify-center gap-2 rounded-lg border-2 border-border px-6 py-3 font-medium text-text transition-colors duration-[220ms] hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg border-2 border-border px-6 py-3 font-mono text-sm font-medium text-text transition-colors duration-[220ms] hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                 >
                   <Icon
                     size={18}

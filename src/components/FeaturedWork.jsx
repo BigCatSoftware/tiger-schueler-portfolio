@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import GithubMark from './icons/GithubMark'
+import TerminalWindow from './TerminalWindow'
 
 const projects = [
   {
@@ -164,19 +165,25 @@ function ProjectRow({ project }) {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY, transformPerspective: 800 }}
-        className="aspect-square w-32 max-w-full rounded-xl border border-border bg-surface p-5 transition-colors group-hover:border-accent sm:w-40 md:w-auto md:p-6"
+        className="w-32 max-w-full transition-shadow group-hover:shadow-accent-glow sm:w-40 md:w-auto"
       >
-        <Thumbnail />
+        <TerminalWindow
+          title={project.id}
+          innerClassName="aspect-square p-5 md:p-6"
+          className="transition-colors group-hover:border-accent"
+        >
+          <Thumbnail />
+        </TerminalWindow>
       </motion.div>
 
       <div className="space-y-4">
         {project.orgTag && (
-          <span className="inline-block rounded bg-accent px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-bg">
+          <span className="inline-block rounded bg-accent-soft px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-accent-strong">
             {project.orgTag}
           </span>
         )}
 
-        <h3 className="font-display text-3xl font-semibold leading-[1.2] tracking-[-0.01em] md:text-4xl">
+        <h3 className="font-display text-3xl font-semibold leading-[1.2] tracking-normal text-text-heading md:text-4xl">
           {project.title}
         </h3>
 
@@ -186,21 +193,21 @@ function ProjectRow({ project }) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-bg px-2.5 py-1 font-mono text-xs text-text-muted ring-1 ring-border"
+              className="rounded-md bg-surface-2 px-2.5 py-1 font-mono text-xs text-text-muted ring-1 ring-border"
             >
               {tag}
             </span>
           ))}
         </div>
 
-        <p className="leading-[1.7]">{project.description}</p>
+        <p className="font-sans leading-[1.7]">{project.description}</p>
 
         {project.repoUrl && (
           <a
             href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/link inline-flex items-center gap-2 pt-1 text-text transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className="group/link inline-flex items-center gap-2 pt-1 font-mono text-sm text-accent-strong transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
           >
             <GithubMark size={16} />
             <span className="font-medium">View source</span>
@@ -231,7 +238,8 @@ export default function FeaturedWork() {
           <p className="font-mono text-sm font-medium uppercase tracking-[0.22em] text-text-muted">
             SELECTED
           </p>
-          <h2 className="font-display font-semibold leading-[1.15] tracking-[-0.01em] text-[clamp(2.5rem,4vw,3.75rem)]">
+          <h2 className="font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.5rem,4vw,3.75rem)]">
+            <span className="text-accent" aria-hidden="true">$ </span>
             Featured Work
           </h2>
         </motion.div>

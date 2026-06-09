@@ -52,7 +52,7 @@ const STATUS = {
   loading:    { text: 'Awaiting verification...',        tone: 'text-text-muted' },
   connecting: { text: 'Connecting to UW Registrar...',   tone: 'text-text-muted' },
   validating: { text: 'Validating credential ID...',     tone: 'text-text-muted' },
-  verified:   { text: 'Verified ✓',                       tone: 'text-accent' },
+  verified:   { text: 'Verified ✓',                       tone: 'text-accent-strong' },
 }
 
 function fireConfetti() {
@@ -62,7 +62,7 @@ function fireConfetti() {
     startVelocity: 38,
     gravity: 0.85,
     origin: { y: 0.5 },
-    colors: ['#7287fd', '#fe640b'],
+    colors: ['#0f8a66', '#d8a23f', '#3fa477'],
     ticks: 200,
   })
 }
@@ -230,14 +230,14 @@ export default function Credentials() {
   // and resume cards match the diploma card's height (the tallest, set
   // naturally by the enlarged diploma image).
   const cardClass =
-    'h-full rounded-2xl border border-surface-2 bg-surface p-6 shadow-lifted md:p-8'
+    'h-full rounded-2xl border border-border bg-surface p-6 shadow-soft md:p-8'
   const ghostBtnClass =
-    'inline-flex items-center justify-center gap-2 rounded-lg border-2 border-text-muted px-4 py-2.5 text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
+    'inline-flex items-center justify-center gap-2 rounded-lg border-2 border-text-muted px-4 py-2.5 font-mono text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
   const filledBtnClass =
-    'inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-[var(--color-bg)] shadow-soft transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
+    'inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 font-mono text-sm font-medium text-surface shadow-soft transition hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface'
 
   return (
-    <section id="credentials" className="bg-accent py-32 md:py-44">
+    <section id="credentials" className="bg-surface-2 py-32 md:py-44">
       <div className="mx-auto max-w-7xl px-6 md:px-8">
         <motion.div
           variants={containerVariants}
@@ -249,21 +249,22 @@ export default function Credentials() {
           <div className="text-center">
             <motion.p
               variants={itemVariants}
-              className="font-mono text-sm font-medium uppercase tracking-[0.22em] text-white"
+              className="font-mono text-sm font-medium uppercase tracking-[0.22em] text-text-muted"
             >
               VERIFIABLE CREDENTIALS
             </motion.p>
 
             <motion.h2
               variants={itemVariants}
-              className="mt-3 font-display font-semibold leading-[1.15] tracking-[-0.01em] text-white text-[clamp(2.75rem,4.5vw,4rem)]"
+              className="mt-3 font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.75rem,4.5vw,4rem)]"
             >
+              <span className="text-accent" aria-hidden="true">$ </span>
               Credentials
             </motion.h2>
 
             <motion.p
               variants={itemVariants}
-              className="mx-auto mt-5 max-w-2xl text-lg leading-[1.7] text-white/80"
+              className="mx-auto mt-5 max-w-2xl font-sans text-lg leading-[1.7] text-text"
             >
               B.S. Computer Science &amp; Systems · University of Washington Tacoma · August 2025
             </motion.p>
@@ -331,7 +332,7 @@ export default function Credentials() {
                     href={VERIFY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-semibold text-[var(--color-text)] shadow-soft transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-mono font-semibold text-surface shadow-soft transition hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     Open verification
                     <span aria-hidden="true">→</span>
@@ -341,7 +342,7 @@ export default function Credentials() {
                     type="button"
                     onClick={startVerify}
                     disabled={isWorking}
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-semibold text-[var(--color-text)] shadow-soft transition hover:brightness-95 disabled:cursor-wait disabled:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-mono font-semibold text-surface shadow-soft transition hover:bg-accent-strong disabled:cursor-wait disabled:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     {isWorking ? (
                       <>
@@ -444,7 +445,7 @@ export default function Credentials() {
               type="button"
               onClick={() => setViewPdfUrl(null)}
               aria-label="Close PDF viewer"
-              className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface text-text shadow-soft transition hover:bg-accent hover:text-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-md bg-surface text-text shadow-soft transition hover:bg-accent-soft hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               <X size={20} strokeWidth={2} />
             </button>

@@ -1,15 +1,15 @@
 import Phaser from 'phaser'
 
-// Catppuccin Latte tokens as Phaser color ints. Keep these in sync with
+// Daybreak tokens as Phaser color ints. Keep these in sync with
 // the @theme block in src/index.css if either source ever changes.
 const COLORS = {
-  bg:        0xeff1f5,
-  surface:   0xccd0da,
-  surface2:  0xbcc0cc,
-  accent:    0x7287fd,
-  accent2:   0xfe640b,
-  text:      0x4c4f69,
-  textMuted: 0x6c6f85,
+  bg:        0xf8faf6,
+  surface:   0xffffff,
+  surface2:  0xeef3ec,
+  accent:    0x0f8a66,  // green — used for X piece and win highlight
+  accent2:   0xdd6f63,  // dot-red — used for O piece
+  text:      0x46554a,
+  textMuted: 0x8a988c,
 }
 
 const TILE_RADIUS_PX = 10

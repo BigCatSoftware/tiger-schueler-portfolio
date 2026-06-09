@@ -29,8 +29,9 @@ export default function About() {
         >
           <motion.h2
             variants={itemVariants}
-            className="font-display font-semibold leading-[1.15] tracking-[-0.01em] text-[clamp(2.5rem,4vw,3.75rem)]"
+            className="font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.5rem,4vw,3.75rem)]"
           >
+            <span className="text-accent" aria-hidden="true">$ </span>
             About
           </motion.h2>
 

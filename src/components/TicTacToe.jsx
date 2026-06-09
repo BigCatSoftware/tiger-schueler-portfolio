@@ -165,10 +165,11 @@ export default function TicTacToe() {
           <p className="font-mono text-sm font-medium uppercase tracking-[0.22em] text-text-muted">
             AN ASIDE
           </p>
-          <h2 className="mt-2 font-display font-semibold leading-[1.15] tracking-[-0.01em] text-[clamp(2.5rem,4vw,3.75rem)]">
+          <h2 className="mt-2 font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.5rem,4vw,3.75rem)]">
+            <span className="text-accent" aria-hidden="true">$ </span>
             Tic Tac Toe.
           </h2>
-          <p className="mt-3 text-lg text-text-muted">Three in a row. You are X.</p>
+          <p className="mt-3 font-sans text-lg text-text-muted">Three in a row. You are X.</p>
         </motion.div>
 
         <a
@@ -194,7 +195,7 @@ export default function TicTacToe() {
         <button
           type="button"
           onClick={resetGame}
-          className="mt-8 inline-flex items-center gap-2 rounded-lg border-2 border-border px-6 py-3 font-medium text-text transition-colors duration-[220ms] hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          className="mt-8 inline-flex items-center gap-2 rounded-lg border-2 border-border px-6 py-3 font-mono text-sm font-medium text-text transition-colors duration-[220ms] hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           New Game
         </button>
@@ -219,16 +220,16 @@ export default function TicTacToe() {
             <p className="font-mono text-sm font-medium uppercase tracking-[0.22em] text-text-muted">
               VICTORY MASTER
             </p>
-            <h3 className="mt-3 font-display text-3xl font-semibold leading-[1.15]">
+            <h3 className="mt-3 font-display text-3xl font-semibold leading-[1.2] tracking-normal text-text-heading">
               Three wins in a session.
             </h3>
-            <p className="mt-4 text-text-muted">
+            <p className="mt-4 font-sans text-text-muted">
               Tap anywhere outside this card to replay the victory sound.
             </p>
             <button
               type="button"
               onClick={() => setShowVictoryCelebration(false)}
-              className="mt-6 inline-flex items-center gap-2 rounded-lg border-2 border-border px-5 py-2.5 text-sm font-medium transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+              className="mt-6 inline-flex items-center gap-2 rounded-lg border-2 border-border px-5 py-2.5 font-mono text-sm font-medium text-text transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
             >
               Close
             </button>

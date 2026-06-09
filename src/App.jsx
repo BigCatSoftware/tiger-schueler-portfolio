@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './App.css'
 
+import Nav from './components/Nav'
 import Hero from './components/Hero'
 import About from './components/About'
 import FeaturedWork from './components/FeaturedWork'
@@ -22,10 +23,11 @@ function TicTacToePlaceholder() {
         <p className="font-mono text-sm font-medium uppercase tracking-[0.22em] text-text-muted">
           AN ASIDE
         </p>
-        <h2 className="mt-2 font-display font-semibold leading-[1.15] tracking-[-0.01em] text-[clamp(2.5rem,4vw,3.75rem)]">
+        <h2 className="mt-2 font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.5rem,4vw,3.75rem)]">
+          <span className="text-accent" aria-hidden="true">$ </span>
           Tic Tac Toe.
         </h2>
-        <p className="mt-3 text-lg text-text-muted">Three in a row. You are X.</p>
+        <p className="mt-3 font-sans text-lg text-text-muted">Three in a row. You are X.</p>
         <div
           className="mx-auto mt-8 aspect-square w-full max-w-[480px] rounded-xl bg-surface/40"
           aria-hidden="true"
@@ -73,7 +75,16 @@ function LazyTicTacToe() {
 function App() {
   return (
     <div className="app">
-      <main>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:font-mono focus:text-sm focus:font-medium focus:text-text-heading focus:shadow-lifted focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-bg"
+      >
+        Skip to content
+      </a>
+
+      <Nav />
+
+      <main id="main-content">
         <Hero />
         <About />
         <FeaturedWork />
