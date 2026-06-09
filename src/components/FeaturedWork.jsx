@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import GithubMark from './icons/GithubMark'
 import TerminalWindow from './TerminalWindow'
@@ -13,7 +13,13 @@ const projects = [
     description:
       'A .NET 10 ETL platform I built from scratch that moves hundreds of millions of rows a day from Oracle ERP into Azure SQL. ASP.NET Core MVC operator console for monitoring runs and queueing reruns.',
     repoUrl: null,
-    Thumbnail: BnbEtlThumbnail,
+    lines: [
+      '$ etl run --env prod',
+      '  src   oracle-erp',
+      '  dest  azure-sql',
+      '  rows  847M / day',
+      '  status  running',
+    ],
   },
   {
     id: 'sha3',
@@ -23,7 +29,13 @@ const projects = [
     description:
       'SHA-3 and SHAKE implementation conforming to FIPS 202, with an optimized Keccak-f[1600] permutation. CLI for file hashing and MAC generation, validated against the full NIST test vector suite.',
     repoUrl: 'https://github.com/BigCatSoftware/sha3-shake-library',
-    Thumbnail: Sha3Thumbnail,
+    lines: [
+      '$ sha3 --verify',
+      '  algo  SHAKE-256',
+      '  fips  202 ✓',
+      '  nist  vectors pass',
+      '  mac   generation ok',
+    ],
   },
   {
     id: 'jminus',
@@ -33,7 +45,13 @@ const projects = [
     description:
       'Extensions to a Java-subset compiler: scanner support for multi-line comments and numeric literals, additional grammar rules in the parser, and new AST nodes for conditionals, loops, and exception handling.',
     repoUrl: 'https://github.com/BigCatSoftware/j--',
-    Thumbnail: JminusThumbnail,
+    lines: [
+      '$ jc compile Main.j--',
+      '  scan    ok',
+      '  parse   ok',
+      '  ast     ok',
+      '  output  Main.class',
+    ],
   },
   {
     id: 'dungeon',
@@ -43,116 +61,36 @@ const projects = [
     description:
       'A LibGDX dungeon crawler with procedurally generated levels. A Binary Space Partitioning tree recursively subdivides a 50x50 grid into rectangular leaves; each leaf becomes a room, and doors are placed where adjacent rooms share a wall.',
     repoUrl: 'https://github.com/BigCatSoftware/Dungeon-Adventure',
-    Thumbnail: DungeonThumbnail,
+    lines: [
+      '$ dungeon --gen --seed 42',
+      '  bsp    depth 6',
+      '  rooms  21 placed',
+      '  doors  18 linked',
+      '  ready',
+    ],
   },
 ]
 
-function BnbEtlThumbnail() {
+function ProjectTerminal({ lines }) {
   return (
-    <svg viewBox="0 0 200 200" className="h-full w-full text-text-muted">
-      <g opacity="0.45">
-        <path d="M40,55 Q100,55 160,105" stroke="currentColor" strokeWidth="1.5" fill="none" />
-        <path d="M40,105 Q100,80 160,55" stroke="currentColor" strokeWidth="1.5" fill="none" />
-        <path d="M40,105 Q100,105 160,105" stroke="currentColor" strokeWidth="1.5" fill="none" />
-        <path d="M40,105 Q100,130 160,155" stroke="currentColor" strokeWidth="1.5" fill="none" />
-        <path d="M40,155 Q100,155 160,105" stroke="currentColor" strokeWidth="1.5" fill="none" />
-      </g>
-      <g fill="currentColor">
-        <circle cx="40" cy="55" r="7" />
-        <circle cx="40" cy="105" r="7" />
-        <circle cx="40" cy="155" r="7" />
-      </g>
-      <g fill="var(--color-accent)">
-        <circle cx="160" cy="55" r="7" />
-        <circle cx="160" cy="105" r="7" />
-        <circle cx="160" cy="155" r="7" />
-      </g>
-    </svg>
-  )
-}
-
-function Sha3Thumbnail() {
-  const cells = []
-  for (let row = 0; row < 5; row++) {
-    for (let col = 0; col < 5; col++) {
-      const isHighlight = (row * 5 + col) % 4 === 0
-      cells.push(
-        <rect
-          key={`${row}-${col}`}
-          x={30 + col * 28}
-          y={30 + row * 28}
-          width="22"
-          height="22"
-          rx="4"
-          fill={isHighlight ? 'var(--color-accent)' : 'currentColor'}
-          opacity={isHighlight ? 0.9 : 0.35}
-        />,
-      )
-    }
-  }
-  return (
-    <svg viewBox="0 0 200 200" className="h-full w-full text-text-muted">
-      {cells}
-    </svg>
-  )
-}
-
-function JminusThumbnail() {
-  return (
-    <svg viewBox="0 0 200 200" className="h-full w-full" fontFamily="JetBrains Mono, ui-monospace, monospace" fontSize="15">
-      <text x="22" y="50" fill="var(--color-accent)">class</text>
-      <text x="74" y="50" fill="var(--color-text)">Lex</text>
-      <text x="112" y="50" fill="var(--color-text-muted)">{'{'}</text>
-      <text x="34" y="78" fill="var(--color-accent-2)">if</text>
-      <text x="60" y="78" fill="var(--color-text-muted)">(tok ==</text>
-      <text x="34" y="106" fill="var(--color-accent-2)">while</text>
-      <text x="86" y="106" fill="var(--color-text-muted)">(...)</text>
-      <text x="34" y="134" fill="var(--color-accent)">return</text>
-      <text x="100" y="134" fill="var(--color-text-muted)">node;</text>
-      <text x="22" y="162" fill="var(--color-text-muted)">{'}'}</text>
-    </svg>
-  )
-}
-
-function DungeonThumbnail() {
-  return (
-    <svg viewBox="0 0 200 200" className="h-full w-full text-text-muted">
-      <rect x="20" y="20" width="160" height="160" stroke="currentColor" strokeWidth="2" fill="none" />
-      <line x1="100" y1="20" x2="100" y2="180" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-      <line x1="20" y1="100" x2="100" y2="100" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-      <line x1="100" y1="80" x2="180" y2="80" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-      <line x1="140" y1="80" x2="140" y2="180" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
-      <rect x="32" y="32" width="56" height="56" fill="var(--color-accent)" opacity="0.35" />
-      <rect x="112" y="32" width="56" height="36" fill="var(--color-accent-2)" opacity="0.35" />
-      <rect x="32" y="112" width="56" height="56" fill="var(--color-accent)" opacity="0.25" />
-      <rect x="112" y="92" width="20" height="76" fill="var(--color-accent-2)" opacity="0.25" />
-      <rect x="148" y="92" width="20" height="76" fill="var(--color-accent)" opacity="0.25" />
-    </svg>
+    <div className="flex h-full flex-col justify-center gap-0.5 font-mono text-[11px] leading-5">
+      {lines.map((line, i) => (
+        <p
+          key={i}
+          className={
+            line.startsWith('$')
+              ? 'font-semibold text-accent'
+              : 'text-text-muted'
+          }
+        >
+          {line}
+        </p>
+      ))}
+    </div>
   )
 }
 
 function ProjectRow({ project }) {
-  const Thumbnail = project.Thumbnail
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const xSpring = useSpring(x, { stiffness: 200, damping: 24 })
-  const ySpring = useSpring(y, { stiffness: 200, damping: 24 })
-  const rotateY = useTransform(xSpring, [-0.5, 0.5], [-6, 6])
-  const rotateX = useTransform(ySpring, [-0.5, 0.5], [6, -6])
-
-  function handleMouseMove(e) {
-    const rect = e.currentTarget.getBoundingClientRect()
-    const xPct = (e.clientX - rect.left) / rect.width - 0.5
-    const yPct = (e.clientY - rect.top) / rect.height - 0.5
-    x.set(xPct)
-    y.set(yPct)
-  }
-
-  function handleMouseLeave() {
-    x.set(0)
-    y.set(0)
-  }
-
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
@@ -161,20 +99,15 @@ function ProjectRow({ project }) {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className="group grid items-start gap-8 md:grid-cols-[30%_1fr] md:gap-12"
     >
-      <motion.div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{ rotateX, rotateY, transformPerspective: 800 }}
-        className="w-32 max-w-full transition-shadow group-hover:shadow-accent-glow sm:w-40 md:w-auto"
-      >
+      <div className="w-32 max-w-full sm:w-40 md:w-auto">
         <TerminalWindow
           title={project.id}
-          innerClassName="aspect-square p-5 md:p-6"
-          className="transition-colors group-hover:border-accent"
+          innerClassName="aspect-square p-4 md:p-5"
+          className="transition-[border-color,box-shadow] duration-200 group-hover:border-accent group-hover:shadow-accent-glow"
         >
-          <Thumbnail />
+          <ProjectTerminal lines={project.lines} />
         </TerminalWindow>
-      </motion.div>
+      </div>
 
       <div className="space-y-4">
         {project.orgTag && (

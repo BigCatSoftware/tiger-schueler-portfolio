@@ -48,10 +48,10 @@ const charVariants = {
 }
 
 const STATUS = {
-  idle:       { text: 'Awaiting verification...',        tone: 'text-text-muted' },
-  loading:    { text: 'Awaiting verification...',        tone: 'text-text-muted' },
-  connecting: { text: 'Connecting to UW Registrar...',   tone: 'text-text-muted' },
-  validating: { text: 'Validating credential ID...',     tone: 'text-text-muted' },
+  idle:       { text: 'Awaiting verification...',        tone: 'text-text' },
+  loading:    { text: 'Awaiting verification...',        tone: 'text-text' },
+  connecting: { text: 'Connecting to UW Registrar...',   tone: 'text-text' },
+  validating: { text: 'Validating credential ID...',     tone: 'text-text' },
   verified:   { text: 'Verified ✓',                       tone: 'text-accent-strong' },
 }
 
@@ -282,7 +282,7 @@ export default function Credentials() {
               className={`${cardClass} flex flex-col justify-between text-left`}
             >
               <div>
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-text-muted">
+                <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-text">
                   CREDENTIAL ID
                 </p>
 
@@ -358,7 +358,7 @@ export default function Credentials() {
                   </button>
                 )}
 
-                <p className="mt-5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-text-muted">
+                <p className="mt-5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-text">
                   Verification powered by UW Registrar.
                 </p>
               </div>
