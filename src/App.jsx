@@ -12,10 +12,10 @@ import Footer from './components/Footer'
 // Phaser pulls ~1.3MB into the bundle. React.lazy splits it into its own
 // chunk; the IntersectionObserver wrapper holds the import back until the
 // user scrolls within 400px of the section.
-const TicTacToe = lazy(() => import('./components/TicTacToe'))
+const EndlessRunner = lazy(() => import('./components/EndlessRunner'))
 
-function TicTacToePlaceholder() {
-  // Matches the real TicTacToe section's padding and inner spacing so
+function EndlessRunnerPlaceholder() {
+  // Matches the real EndlessRunner section's padding and inner spacing so
   // the swap on lazy-load does not cause a layout shift.
   return (
     <section id="play" className="bg-bg text-text pt-12 pb-24 md:pt-16 md:pb-28">
@@ -23,13 +23,13 @@ function TicTacToePlaceholder() {
         <p className="font-mono text-sm font-medium uppercase tracking-[0.22em] text-text-muted">
           AN ASIDE
         </p>
-        <h2 className="mt-2 font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.5rem,4vw,3.75rem)]">
+        <h2 className="mt-2 font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(1.5rem,6vw,3.75rem)] whitespace-nowrap">
           <span className="text-accent" aria-hidden="true">$ </span>
-          Tic Tac Toe.
+          ./run
         </h2>
-        <p className="mt-3 font-sans text-lg text-text-muted">Three in a row. You are X.</p>
+        <p className="mt-3 font-sans text-lg text-text-muted">Space or tap to jump. Don&apos;t get spiked.</p>
         <div
-          className="mx-auto mt-8 aspect-square w-full max-w-[480px] rounded-xl bg-surface/40"
+          className="mx-auto mt-8 aspect-[4/1] w-full max-w-[640px] rounded-xl bg-surface/40"
           aria-hidden="true"
         />
       </div>
@@ -37,7 +37,7 @@ function TicTacToePlaceholder() {
   )
 }
 
-function LazyTicTacToe() {
+function LazyEndlessRunner() {
   const [shouldLoad, setShouldLoad] = useState(false)
   const sentinelRef = useRef(null)
 
@@ -62,11 +62,11 @@ function LazyTicTacToe() {
   return (
     <div ref={sentinelRef}>
       {shouldLoad ? (
-        <Suspense fallback={<TicTacToePlaceholder />}>
-          <TicTacToe />
+        <Suspense fallback={<EndlessRunnerPlaceholder />}>
+          <EndlessRunner />
         </Suspense>
       ) : (
-        <TicTacToePlaceholder />
+        <EndlessRunnerPlaceholder />
       )}
     </div>
   )
@@ -88,7 +88,7 @@ function App() {
         <Hero />
         <About />
         <FeaturedWork />
-        <LazyTicTacToe />
+        <LazyEndlessRunner />
         <Credentials />
         <Contact />
       </main>

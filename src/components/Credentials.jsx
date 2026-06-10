@@ -256,7 +256,7 @@ export default function Credentials() {
 
             <motion.h2
               variants={itemVariants}
-              className="mt-3 font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(2.75rem,4.5vw,4rem)]"
+              className="mt-3 font-display font-semibold leading-[1.2] tracking-normal text-text-heading text-[clamp(1.5rem,6vw,3.75rem)] whitespace-nowrap"
             >
               <span className="text-accent" aria-hidden="true">$ </span>
               Credentials
@@ -332,7 +332,7 @@ export default function Credentials() {
                     href={VERIFY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-mono font-semibold text-surface shadow-soft transition hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-5 py-2.5 font-mono font-semibold text-surface shadow-soft transition hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     Open verification
                     <span aria-hidden="true">→</span>
@@ -342,7 +342,7 @@ export default function Credentials() {
                     type="button"
                     onClick={startVerify}
                     disabled={isWorking}
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 font-mono font-semibold text-surface shadow-soft transition hover:bg-accent-strong disabled:cursor-wait disabled:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent-strong px-5 py-2.5 font-mono font-semibold text-surface shadow-soft transition hover:bg-accent disabled:cursor-wait disabled:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                   >
                     {isWorking ? (
                       <>

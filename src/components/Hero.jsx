@@ -33,19 +33,31 @@ export default function Hero() {
             className="shadow-lifted"
           >
             <div className="grid items-center gap-10 md:grid-cols-[45%_55%] md:gap-12">
-              {/* Text column — leads on mobile (order-1), second on desktop */}
+              {/* Text column */}
               <div className="order-1 md:order-2">
-                <motion.p
-                  variants={itemVariants}
-                  className="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-text-muted"
-                >
-                  <span className="mr-1 text-accent" aria-hidden="true">&gt;</span>
-                  TIGER SCHUELER
-                </motion.p>
+                {/* Mobile: portrait + kicker side by side; desktop: kicker alone */}
+                <div className="flex items-center gap-4 md:block">
+                  <motion.div variants={itemVariants} className="md:hidden shrink-0">
+                    <TerminalWindow className="w-32">
+                      <img
+                        src="/tiger_graduation_square_crop.jpg"
+                        alt="Tiger Schueler receiving his diploma at UW Tacoma graduation."
+                        className="w-full"
+                      />
+                    </TerminalWindow>
+                  </motion.div>
+                  <motion.p
+                    variants={itemVariants}
+                    className="font-mono text-sm font-semibold uppercase tracking-[0.22em] text-text-muted"
+                  >
+                    <span className="mr-1 text-accent" aria-hidden="true">&gt;</span>
+                    TIGER SCHUELER
+                  </motion.p>
+                </div>
 
                 <motion.h1
                   variants={itemVariants}
-                  className="mt-5 font-display font-bold leading-[1.2] tracking-normal text-text-heading text-[clamp(2rem,4.5vw,3.75rem)]"
+                  className="mt-5 font-display font-bold leading-[1.2] tracking-normal text-text-heading text-[clamp(1.5rem,4.5vw,3.75rem)]"
                 >
                   Building durable software that ships.
                   <span className="cursor-blink" aria-hidden="true" />
@@ -53,7 +65,7 @@ export default function Hero() {
 
                 <motion.p
                   variants={itemVariants}
-                  className="mt-6 font-sans text-lg leading-[1.7] text-text-muted"
+                  className="mt-6 font-sans text-base leading-[1.7] text-text-muted md:text-lg"
                 >
                   Data Engineer at BNBuilders, Pacific Northwest.
                 </motion.p>
@@ -83,8 +95,8 @@ export default function Hero() {
                 </motion.div>
               </div>
 
-              {/* Portrait column — below text on mobile (order-2), first on desktop */}
-              <motion.div variants={itemVariants} className="order-2 md:order-1">
+              {/* Portrait column — desktop only */}
+              <motion.div variants={itemVariants} className="order-2 md:order-1 hidden md:block">
                 <TerminalWindow title="portrait.jpg" className="mx-auto max-w-[440px] md:mx-0">
                   <img
                     src="/tiger_graduation_square_crop.jpg"
