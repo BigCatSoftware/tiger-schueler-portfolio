@@ -37,7 +37,7 @@ export default function About() {
 
           <div className="space-y-6 font-sans text-lg leading-[1.7]">
             <motion.p variants={itemVariants}>
-              I&apos;m a Data Engineer in the Pacific Northwest. By day I&apos;m in C# and T-SQL, building production data infrastructure at BNBuilders. The current main project is a .NET 10 ETL platform I built from scratch to move hundreds of millions of rows a day from Oracle ERP into Azure SQL.
+              I move millions of rows a day from ERPs into Azure. I&apos;m a Data Engineer in the Pacific Northwest, working at BNBuilders, where my main focus is building data pipelines and all sorts of internal software tools from scratch. Lately I&apos;m doing more cross-team work too, building apps and tooling to support other teams across the company.
             </motion.p>
 
             <motion.p variants={itemVariants}>
@@ -45,7 +45,7 @@ export default function About() {
             </motion.p>
 
             <motion.p variants={itemVariants}>
-              Off the clock, I&apos;m a husband and father of two. I&apos;m a Christian; I read scripture, theology, and the church fathers, and keep a steady stack of programming and software books going on the side. When there&apos;s time left, or I&apos;m holding my newborn, I&apos;m either trying to beat a round of Balatro or cracking open a new book, an old hobby I&apos;ve been picking back up. I&apos;m also starting a Zibaldone to collect cool book quotes, stray thoughts, and things I&apos;ve learned. Who knows where that will lead.
+              Off the clock, I&apos;m a husband and father of two. I&apos;m a Christian; I read scripture, theology, and the church fathers, and keep a steady stack of programming and software books going on the side. When there&apos;s time left, or I&apos;m holding my newborn, I&apos;m either grinding away at the Final Fantasy series (I through VI Pixel Remaster 😎) or cracking open a book, an old hobby I&apos;ve been picking back up. I&apos;m also starting a Zibaldone to collect cool book quotes, stray thoughts, and things I&apos;ve learned. Who knows where that will lead.
             </motion.p>
           </div>
         </motion.div>
